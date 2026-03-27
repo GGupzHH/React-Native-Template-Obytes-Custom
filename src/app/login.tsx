@@ -14,10 +14,7 @@ export default function Login() {
   const onSubmit: LoginFormProps['onSubmit'] = async (data) => {
     console.log(data);
     // signIn({ access: 'access-token', refresh: 'refresh-token' });
-    const res = await accountApi.login({
-      username: 'admin',
-      password: 'admin1123',
-    });
+    const res = await accountApi.login(data);
     console.log(res);
     // router.push('/');
   };

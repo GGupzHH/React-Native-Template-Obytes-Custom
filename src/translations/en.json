@@ -1,4 +1,16 @@
 {
+  "account": {
+    "email": "Email",
+    "login": "Login",
+    "min-pwd": "Password must be at least 6 characters",
+    "no_account": "Don't have an account?",
+    "password": "Password",
+    "req_password": "Password is required",
+    "req_username": "Username is required",
+    "title": "Login to your account",
+    "user_name": "Username",
+    "welcome": "Welcome"
+  },
   "onboarding": {
     "fun": "The right way to build your mobile app",
     "message": "Welcome to obytes app site"

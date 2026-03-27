@@ -1,4 +1,16 @@
 {
+  "account": {
+    "email": "电子邮件",
+    "login": "登录",
+    "min-pwd": "密码至少需要 6 个字符",
+    "no_account": "还没有账户？",
+    "password": "密码",
+    "req_password": "密码为必填项",
+    "req_username": "用户名为必填项",
+    "title": "登录到您的账户",
+    "user_name": "用户名",
+    "welcome": "欢迎"
+  },
   "onboarding": {
     "fun": "构建手机应用的正确方法",
     "message": "欢迎来到 obytes 应用网站"

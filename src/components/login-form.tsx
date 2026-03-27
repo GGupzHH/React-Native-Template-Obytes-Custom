@@ -6,19 +6,17 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import * as z from 'zod';
 
 import { Button, ControlledInput, Text, View } from '@/components/ui';
+import { translate } from '@/lib';
 
 const schema = z.object({
-  name: z.string().optional(),
-  email: z
-    .string({
-      required_error: 'Email is required',
-    })
-    .email('Invalid email format'),
+  name: z.string({
+    required_error: translate('account.req_username'),
+  }),
   password: z
     .string({
-      required_error: 'Password is required',
+      required_error: translate('account.req_password'),
     })
-    .min(6, 'Password must be at least 6 characters'),
+    .min(6, translate('account.min-pwd')),
 });
 
 export type FormType = z.infer<typeof schema>;
@@ -43,12 +41,11 @@ export const LoginForm = ({ onSubmit = () => {} }: LoginFormProps) => {
             testID="form-title"
             className="pb-6 text-center text-4xl font-bold"
           >
-            Sign In
+            {translate('account.welcome')}
           </Text>
 
           <Text className="mb-6 max-w-xs text-center text-gray-500">
-            Welcome! 👋 This is a demo login screen! Feel free to use any email
-            and password to sign in and try it out.
+            {translate('account.title')}
           </Text>
         </View>
 
@@ -56,26 +53,27 @@ export const LoginForm = ({ onSubmit = () => {} }: LoginFormProps) => {
           testID="name"
           control={control}
           name="name"
-          label="Name"
+          label={translate('account.user_name')}
         />
 
-        <ControlledInput
+        {/* <ControlledInput
           testID="email-input"
           control={control}
           name="email"
           label="Email"
-        />
+        /> */}
         <ControlledInput
           testID="password-input"
           control={control}
           name="password"
-          label="Password"
+          label={translate('account.password')}
           placeholder="***"
           secureTextEntry={true}
         />
         <Button
+          textClassName="tracking-[.45em]"
           testID="login-button"
-          label="Login"
+          label={translate('account.login')}
           onPress={handleSubmit(onSubmit)}
         />
       </View>
